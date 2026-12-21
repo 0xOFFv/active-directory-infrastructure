@@ -43,7 +43,7 @@ The administrator connects to DC01 using Remote Desktop Protocol (RDP). The publ
 
 The `az-lab-vnet` resource group was used to organise the lab resources. Its overview shows six deployed resources and two successful deployments. The resource group metadata location is UK South, while the workload resources are deployed in UK West.
 
-![Resource group and deployed resources](../screenshots/01-azure-infrastructure/01-resource-group.webp)
+![Resource group and deployed resources](screenshots/01-azure-infrastructure/01-resource-group.png)
 
 *Figure 1 — Azure resource group containing the VM, public IP, NSG, network interface, OS disk and virtual network.*
 
@@ -51,7 +51,7 @@ The `az-lab-vnet` resource group was used to organise the lab resources. Its ove
 
 The virtual network `vnet-ukwest-1` contains the subnet `snet-ukwest-1` with an IPv4 prefix of `172.16.0.0/24`. This provides the private network foundation for the server and future lab machines.
 
-![Virtual network subnet configuration](../screenshots/01-azure-infrastructure/07-virtual-network.webp)
+![Virtual network subnet configuration](screenshots/01-azure-infrastructure/02-virtual-network-interface.png)
 
 *Figure 2 — Virtual network and configured subnet.*
 
@@ -59,7 +59,7 @@ The virtual network `vnet-ukwest-1` contains the subnet `snet-ukwest-1` with an 
 
 The Windows Server VM `DC01` was deployed in UK West using the Standard D2alds v7 size. It will serve as the domain controller in the next phase. The overview screenshot records the VM in a stopped (deallocated) state at the time of capture.
 
-![DC01 virtual machine overview](../screenshots/01-azure-infrastructure/03-domain-controller-vm.webp)
+![DC01 virtual machine overview](screenshots/01-azure-infrastructure/03-domain-controller-vm.png)
 
 *Figure 3 — DC01 deployment, compute specifications and network association.*
 
@@ -67,13 +67,13 @@ The Windows Server VM `DC01` was deployed in UK West using the Standard D2alds v
 
 The network interface `dc01379` connects DC01 to the virtual network and subnet. The interface has an associated NSG and static public and private IPv4 allocations.
 
-![Network interface overview](../screenshots/01-azure-infrastructure/02-virtual-network-interface.webp)
+![Network interface overview](screenshots/01-azure-infrastructure/04-static-private-ip.png)
 
 *Figure 4 — Network interface, subnet association and IP allocation properties.*
 
 The private IPv4 address was configured as `172.16.0.4` using the Azure network interface IP configuration. A stable private address is important for the future domain controller and DNS service because clients need a consistent address for directory-related services.
 
-![Static private IP configuration](../screenshots/01-azure-infrastructure/04-static-private-ip.webp)
+![Static private IP configuration](screenshots/01-azure-infrastructure/05-network-security-group.png)
 
 *Figure 5 — Static private IPv4 allocation in Azure.*
 
@@ -92,7 +92,7 @@ The `DC01-nsg` network security group is associated with the VM's network interf
 | Protocol | TCP |
 | Action | Allow |
 
-![Network security group RDP rule](../screenshots/01-azure-infrastructure/05-network-security-group.webp)
+![Network security group RDP rule](screenshots/01-azure-infrastructure/06-rdp-connection.png)
 
 *Figure 6 — Inbound RDP rule configuration.*
 
@@ -102,7 +102,7 @@ Direct public RDP is used only for this learning environment. Production deploym
 
 Native RDP was used to connect to DC01 from a Windows workstation. Azure's connectivity check reported that TCP port 3389 was accessible from the source IP. A successful remote desktop session was established, and Windows Server Manager was opened.
 
-![Successful remote desktop connection](../screenshots/01-azure-infrastructure/06-rdp-connection.webp)
+![Successful remote desktop connection](screenshots/01-azure-infrastructure/07-virtual-network.png)
 
 *Figure 7 — Azure connectivity check and active Windows Server remote session.*
 
@@ -140,3 +140,7 @@ The Azure infrastructure is deployed and remote administrative access is functio
 ## Reference
 
 This project is an independent practical implementation inspired by [Jake's Tech Labs — SysAdmin learning track](https://jakestechlabs.com/labs?track=sysadmin). The configurations, screenshots and validation evidence reflect the author's own lab environment.
+
+---
+
+###### Made by Szilárd | 0xOFFv
