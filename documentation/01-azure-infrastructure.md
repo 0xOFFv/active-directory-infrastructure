@@ -51,7 +51,7 @@ The `az-lab-vnet` resource group was used to organise the lab resources. Its ove
 
 The virtual network `vnet-ukwest-1` contains the subnet `snet-ukwest-1` with an IPv4 prefix of `172.16.0.0/24`. This provides the private network foundation for the server and future lab machines.
 
-![Virtual network subnet configuration](../screenshots/01-azure-infrastructure/02-virtual-network-interface.png)
+![Virtual network subnet configuration](../screenshots/01-azure-infrastructure/07-virtual-network.png)
 
 *Figure 2 — Virtual network and configured subnet.*
 
@@ -67,13 +67,13 @@ The Windows Server VM `DC01` was deployed in UK West using the Standard D2alds v
 
 The network interface `dc01379` connects DC01 to the virtual network and subnet. The interface has an associated NSG and static public and private IPv4 allocations.
 
-![Network interface overview](../screenshots/01-azure-infrastructure/04-static-private-ip.png)
+![Network interface overview](../screenshots/01-azure-infrastructure/02-virtual-network-interface.png)
 
 *Figure 4 — Network interface, subnet association and IP allocation properties.*
 
 The private IPv4 address was configured as `172.16.0.4` using the Azure network interface IP configuration. A stable private address is important for the future domain controller and DNS service because clients need a consistent address for directory-related services.
 
-![Static private IP configuration](../screenshots/01-azure-infrastructure/05-network-security-group.png)
+![Static private IP configuration](../screenshots/01-azure-infrastructure/04-static-private-ip.png)
 
 *Figure 5 — Static private IPv4 allocation in Azure.*
 
@@ -92,7 +92,7 @@ The `DC01-nsg` network security group is associated with the VM's network interf
 | Protocol | TCP |
 | Action | Allow |
 
-![Network security group RDP rule](../screenshots/01-azure-infrastructure/06-rdp-connection.png)
+![Network security group RDP rule](../screenshots/01-azure-infrastructure/05-network-security-group.png)
 
 *Figure 6 — Inbound RDP rule configuration.*
 
@@ -102,7 +102,7 @@ Direct public RDP is used only for this learning environment. Production deploym
 
 Native RDP was used to connect to DC01 from a Windows workstation. Azure's connectivity check reported that TCP port 3389 was accessible from the source IP. A successful remote desktop session was established, and Windows Server Manager was opened.
 
-![Successful remote desktop connection](../screenshots/01-azure-infrastructure/07-virtual-network.png)
+![Successful remote desktop connection](../screenshots/01-azure-infrastructure/06-rdp-connection.png)
 
 *Figure 7 — Azure connectivity check and active Windows Server remote session.*
 
